@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Nanum+Gothic+Coding&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+    <title>Home Page</title>
+    <style>
+        #typed {
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        #tit {
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            transition: transform 0.3s;
+        }
+        #tit:hover{
+            transform: scale(1.1);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            text-align: left;
+            margin-top: -42px;
+            margin-left: 200px;
+            cursor: pointer;
+
+        }
+
+        .containerr {
+            display: flex;
+            flex-direction: row-reverse;
+            text-align: left;
+            margin-top: -23px;
+            margin-right: 200px;
+            cursor: pointer;
+        }
+
+        .contain:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 5px;
+        }
+        #butt{
+            margin-left: 50%;
+        }
+        #butt:hover{
+            background-color: transparent;
+            color: black;
+        }
+        
+        #tagline{
+        font-family: "Roboto Mono", monospace;
+        font-optical-sizing: auto;
+        font-weight: 300;
+        font-style: normal;
+}
+#listtt1:hover,#listtt2:hover,#listtt3:hover,#listtt4:hover{
+   transform: scale(1.1);
+   transition: transform 0.3s;
+   color: white;
+}
+
+#tt {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Navigation link hover effects */
+.container a:hover, .containerr a:hover {
+   color: #007bff !important;
+   text-decoration: underline !important;
+   transform: scale(1.05);
+   transition: all 0.3s ease;
+}
+        
+    </style>
+</head>
+
+<body>
+
+    <header style="position: fixed; top: 0; width: 100%; background-color: white; height: 70px; margin-top: 2px; z-index: 1000;">
+        <a href="/" style="text-decoration: none;"><h2 class="text-center mt-4" id="tit" style="text-decoration: none;color: black;">Lost-n-Found</h2></a>
+
+   
+    <div class="container w-100" style="position: sticky; top: 0; z-index: 1001;">
+      <a href="/lost-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;margin-top: -5px;">Lost-items</a>
+
+        <a href="/lost" style="color: black; text-decoration: none; padding: 10px; display: inline-block;margin-top: -5px;">Report Lost</a>
+    </div>
+
+    <div class="containerr " style="position: sticky; top: 0; z-index: 1001;">
+        <a href="/found-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block;margin-top: -20px;">Found-items</a>
+        <a href="/found" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;margin-top: -20px;">Report Found</a>
+    </div> </header>
+    <br><br><br><br><br>
+    <h1 id="typed" style="margin-left: 10px;"></h1>
+    <br><br>
+   <h2 style="display: flex; justify-content: center;" id="tt">
+  ------- Find your&nbsp; <span style="color: red;">lost</span>&nbsp;items here -------
+</h2>
+
+
+
+    <!-- //Item 1 -->
+    <div class="card-wrapper" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;                 /* space between cards */
+  padding: 20px; ">
+        
+        <!-- Lost Items Section -->
+        <% if (lostItems && lostItems.length > 0) { %>
+            <h3 style="width: 100%; text-align: center; margin-bottom: 20px; color: #dc3545;">Lost Items</h3>
+            <% lostItems.forEach(item => { %>
+                <div class="contain" style="  width: 100%;
+                            max-width: 400px;          
+                            height: auto;
+                            max-height: 400px;
+                            display: inline-block;
+                             border-radius: 10px;
+                            vertical-align: top;
+                            position: relative;
+                            cursor: pointer;
+                            overflow: hidden;
+                            background: #fff;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <img src="<%= item.image ? '/uploads/' + item.image : '/image.png' %>" alt="<%= item.title %>" style="width: 100%; height:50%; object-fit: cover;">
+                    <!-- Debug: Image path: <%= item.image ? '/uploads/' + item.image : '/image.png' %> -->
+                    <p style="color: white; margin-top: -29px;"><i class="bi bi-geo-alt-fill" style="padding-left: 5px;"></i> <%= item.location %></p>
+                    <div class="over" style="display: block; ">
+                        <h3 style="padding-left: 10px;"><%= item.title %></h3>
+                        <p style="padding-left: 10px;"><%= item.description %></p>
+                        <div class="" style="align-items: center; ; justify-content: center;padding-left: 10px;">
+                            <button class="btn btn-primary">View Details</button>
+                            <button class="btn btn-secondary">Contact</button>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div style="width: 100%; text-align: center; padding: 40px;">
+                <h4 style="color: #6c757d;">No lost items reported yet</h4>
+                <p>Be the first to report a lost item!</p>
+            </div>
+        <% } %>
+
+        <!-- Found Items Section -->
+        <% if (foundItems && foundItems.length > 0) { %>
+            <h3 style="width: 100%; text-align: center; margin: 40px 0 20px 0; color: #28a745;">Found Items</h3>
+            <% foundItems.forEach(item => { %>
+                <div class="contain" style="  width: 100%;
+                            max-width: 400px;          
+                            height: auto;
+                            max-height: 400px;
+                            display: inline-block;
+                             border-radius: 10px;
+                            vertical-align: top;
+                            position: relative;
+                            cursor: pointer;
+                            overflow: hidden;
+                            background: #fff;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <img src="<%= item.image ? '/uploads/' + item.image : '/image.png' %>" alt="<%= item.title %>" style="width: 100%; height:50%; object-fit: cover;">
+                    <!-- Debug: Image path: <%= item.image ? '/uploads/' + item.image : '/image.png' %> -->
+                    <p style="color: white; margin-top: -29px;"><i class="bi bi-geo-alt-fill" style="padding-left: 5px;"></i> <%= item.location %></p>
+                    <div class="over" style="display: center; ">
+                        <h3 style="padding-left: 10px;"><%= item.title %></h3>
+                        <p style="padding-left: 10px;"><%= item.description %></p>
+                        <div class="" style="align-items: center; ; justify-content: center;padding-left: 10px;">
+                            <button class="btn btn-primary">View Details</button>
+                            <button class="btn btn-secondary">Contact</button>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div style="width: 100%; text-align: center; padding: 40px;">
+                <h4 style="color: #6c757d;">No found items reported yet</h4>
+                <p>Be the first to report a found item!</p>
+            </div>
+        <% } %>
+
+    </div>
+<a href="/lost-items" class="btn btn-primary text-center" id="butt">Show More  <i class="bi bi-arrow-right"></i></a><br><br><br><br>
+
+
+<footer style="background-color: cornflowerblue; width: 100%; height: 300px;"><b><br>
+  <h2 class="text-center mt-4 container" id="tit">Lost-n-Found</h2>
+  <p id="tagline" style="margin-left: 210px; max-width: 300px;">Every lost belongs somewhere — let’s reunite them</p><br><br>
+ <li style="list-style-type: none;">
+    <ul style="list-style-type: none; display: flex;gap: 20px;" class="container">
+      <li><i class="bi bi-twitter-x"></i></li>
+      <li><i class="bi bi-instagram"></i></li>
+      <li><i class="bi bi-facebook"></i></li>
+    </ul>
+ </li>
+
+<h5> <p class="text-center" style="margin-top: -180px;">Browse Categories</p></h5>
+<li id="listtt" class="container" style="list-style-type: none;justify-content: space-around; margin-top: 20px;margin-left: 60px;">
+    <ul style="list-style-type: none;">
+        <a href="/lost-items" style="text-decoration: none;color: black;"><li id="listtt1"> <i class="bi bi-arrow-right-short"></i> Lost Items</li></a><br>
+        <a href="/found-items" style="text-decoration: none;color: black;"><li id="listtt2"> <i class="bi bi-arrow-right-short"></i> Found Items</li></a><br>
+        <a href="/lost" style="text-decoration: none;color: black;"><li id="listtt3"> <i class="bi bi-arrow-right-short"></i> Report Lost Item</li></a><br>
+        <a href="/found" style="text-decoration: none;color: black;"><li id="listtt4"> <i class="bi bi-arrow-right-short"></i> Report Found Item</li></a>
+
+    </ul>
+</li>
+<hr>
+
+    <p style="display: flex; justify-content: center;margin-top: 50px;">&copy; 2025 Lost and Found. All rights reserved.</p>
+</footer>
+
+</body>
+
+
+<script>
+    var typed = new Typed("#typed", {
+        strings: ["Find your Lost items here","Find your Found items here"],
+        typeSpeed: 50,
+        backSpeed: 30,
+        loop: true
+    });
+
+   function button() {
+    alert("Item claimed");
+}
+
+</script>
+
+</html>

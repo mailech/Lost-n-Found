@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Nanum+Gothic+Coding&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <title>Report Lost Items</title>
+    <style>
+        #tit{
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            text-align: left;
+            margin-top: -42px;
+            margin-left: 200px;
+            cursor: pointer;
+        }
+
+        .containerr {
+            display: flex;
+            flex-direction: row-reverse;
+            text-align: left;
+            margin-top: -23px;
+            margin-right: 200px;
+            cursor: pointer;
+        }
+
+        /* Navigation link hover effects */
+        .container a:hover, .containerr a:hover {
+           color: #007bff !important;
+           text-decoration: underline !important;
+           transform: scale(1.05);
+           transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header style="position: fixed; top: 0; width: 100%; background-color: white; height: 70px; margin-top: 2px; z-index: 1000;">
+        <a href="/"><h2 class="text-center mt-4" id="tit">Lost-n-Found</h2></a>
+
+   
+    <div class="container w-100" style="position: sticky; top: 0; z-index: 1001;">
+      <a href="/lost-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;">Lost-items</a>
+
+        <a href="/lost" style="color: black; text-decoration: none; padding: 10px; display: inline-block;">Report Lost</a>
+    </div>
+
+    <div class="containerr " style="position: sticky; top: 0; z-index: 1001;">
+        <a href="/found-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block;">Found-items</a>
+        <a href="/found" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;">Report Found</a>
+    </div> </header>
+
+    <br><br><br><br><br>
+    <h3 id="tit">Report Your Lost Items here</h3>
+    <div class="card-body bg-white container mt-5" style="max-width: 700px; margin: auto;">
+        <form action="/reportlost" method="post" enctype="multipart/form-data">
+            <div class="row mb-3">
+
+                <div class="">
+                    <label for="Image">Image</label>
+                    <input type="file" name="image" id="image" class="form-control border-primary" accept="image/*" required>
+                </div><br>
+                <div class="">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" id="title" class="form-control border-primary" required>
+                </div>
+            </div>
+            <div>
+                <label for="description">Description</label>
+                <textarea name="description" id="description" class="form-control border-primary" rows="3" required></textarea>
+            </div>
+            <div>
+                <label for="location">Location</label>
+                <input type="text" name="location" id="location" class="form-control border-primary" required>
+            </div>
+            <div>
+                <label for="dateLost">Date Lost</label>
+                <input type="date" name="dateLost" id="dateLost" class="form-control border-primary" required>
+            </div>
+            <br>
+            <div class="d-flex gap-2">
+                <button class="btn btn-success px-4" type="submit">Save</button>
+                <a href="/" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

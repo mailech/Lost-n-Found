@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Macondo&family=Nanum+Gothic+Coding&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+    </style>
+    <title>Document</title>
+    <style>
+        #typed {
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        #tit {
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            display: flex;
+            justify-content: center;
+        }
+
+        #tit:hover {
+            transform: scale(1.1);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            text-align: left;
+            margin-top: -42px;
+            margin-left: 200px;
+            cursor: pointer;
+        }
+
+        .containerr {
+            display: flex;
+            flex-direction: row-reverse;
+            text-align: left;
+            margin-top: -23px;
+            margin-right: 200px;
+            cursor: pointer;
+        }
+
+        .contain:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 5px;
+        }
+
+        #tt {
+            font-family: "Roboto Mono", monospace;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        .card-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .contain {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            max-height: 550px;
+            display: inline-block;
+            border-radius: 10px;
+            vertical-align: top;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .contain img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .over {
+            padding: 10px;
+        }
+
+        .over .btn {
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+
+        .contain.expanded {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            height: auto;
+            max-height: 90vh;
+            z-index: 1001;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #fff;
+            overflow-y: auto;
+        }
+
+        .contain.expanded img {
+            height: 300px;
+            object-fit: cover;
+
+        }
+
+        .contain.expanded .over {
+            padding: 25px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+
+        .overlay.show {
+            opacity: 1;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Animation for card expansion */
+        @keyframes expandCard {
+            from {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .contain.expanded {
+            animation: expandCard 0.4s ease-out;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .contain.expanded {
+                width: 95%;
+                max-width: none;
+                margin: 20px;
+            }
+        }
+
+        /* Navigation link hover effects */
+        .container a:hover, .containerr a:hover {
+           color: #007bff !important;
+           text-decoration: underline !important;
+           transform: scale(1.05);
+           transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <header style="position: fixed; top: 0; width: 100%; background-color: white; height: 70px; margin-top: 2px; z-index: 1000;">
+        <a href="/"><h2 class="text-center mt-4" id="tit">Lost-n-Found</h2></a>
+
+   
+    <div class="container w-100" style="position: sticky; top: 0; z-index: 1001;">
+      <a href="/lost-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;">Lost-items</a>
+
+        <a href="/lost" style="color: black; text-decoration: none; padding: 10px; display: inline-block;">Report Lost</a>
+    </div>
+
+    <div class="containerr " style="position: sticky; top: 0; z-index: 1001;">
+        <a href="/found-items" style="color: black; text-decoration: none; padding: 10px; display: inline-block;">Found-items</a>
+        <a href="/found" style="color: black; text-decoration: none; padding: 10px; display: inline-block; width: 200px;">Report Found</a>
+    </div> </header><br><br><br>
+    <h1 id="typed"></h1>
+    <br><br><br><br>
+    <h2 style="display: flex; justify-content: center;" id="tt">
+        ------- Find your&nbsp; <span style="color: red;">lost</span>&nbsp;items here -------
+    </h2>
+
+    <!-- Items Section -->
+    <div class="card-wrapper">
+        <% if (lostItems && lostItems.length > 0) { %>
+            <% lostItems.forEach(lostItem => { %>
+                <div class="contain">
+                    <img src="<%= lostItem.image ? '/uploads/' + lostItem.image : '/image.png' %>" alt="<%= lostItem.title %>">
+                    <p style="color: black; margin-top: 5px;margin-left: 5px;">
+                        <i class="bi bi-geo-alt-fill"></i> <%= lostItem.location %>
+                    </p>
+                    <div class="over">
+                        <h3><%= lostItem.title %></h3>
+                        <p><%= lostItem.description %></p>
+                        <div>
+                            <button class="btn btn-primary view-btn">View Details</button>
+                            <button class="btn btn-secondary">Contact</button>
+                            <button class="btn btn-danger cancel-btn" style="display:none;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div style="width: 100%; text-align: center; padding: 40px;">
+                <h4 style="color: #6c757d;">No lost items reported yet</h4>
+                <p>Be the first to report a lost item!</p>
+                <a href="/lost" class="btn btn-primary">Report Lost Item</a>
+            </div>
+        <% } %>
+    </div>
+
+
+    <!-- Overlay for dimming background -->
+    <div class="overlay"></div>
+
+    <script>
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const overlay = document.querySelector('.overlay');
+
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.contain');
+                card.classList.add('expanded');
+
+                // Show overlay with fade effect
+                overlay.style.display = 'block';
+                setTimeout(() => {
+                    overlay.classList.add('show');
+                }, 10);
+
+                // Hide view button and show cancel button
+                btn.style.display = 'none';
+                card.querySelector('.cancel-btn').style.display = 'inline-block';
+
+                // Prevent body scroll when card is expanded
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        const cancelBtns = document.querySelectorAll('.cancel-btn');
+        cancelBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.contain');
+                card.classList.remove('expanded');
+
+                // Hide overlay with fade effect
+                overlay.classList.remove('show');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 300);
+
+                // Show view button and hide cancel button
+                btn.style.display = 'none';
+                card.querySelector('.view-btn').style.display = 'inline-block';
+
+                // Restore body scroll
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close when clicking on overlay
+        overlay.addEventListener('click', () => {
+            const expandedCard = document.querySelector('.contain.expanded');
+            if (expandedCard) {
+                expandedCard.classList.remove('expanded');
+
+                // Hide overlay with fade effect
+                overlay.classList.remove('show');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 300);
+
+                // Show view button and hide cancel button
+                expandedCard.querySelector('.cancel-btn').style.display = 'none';
+                expandedCard.querySelector('.view-btn').style.display = 'inline-block';
+
+                // Restore body scroll
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const expandedCard = document.querySelector('.contain.expanded');
+                if (expandedCard) {
+                    expandedCard.classList.remove('expanded');
+
+                    // Hide overlay with fade effect
+                    overlay.classList.remove('show');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                    }, 300);
+
+                    // Show view button and hide cancel button
+                    expandedCard.querySelector('.cancel-btn').style.display = 'none';
+                    expandedCard.querySelector('.view-btn').style.display = 'inline-block';
+
+                    // Restore body scroll
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
